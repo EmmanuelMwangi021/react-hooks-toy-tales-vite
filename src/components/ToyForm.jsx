@@ -6,8 +6,8 @@ function ToyForm({onAddToy}) {
     e.preventDefault();
     
     const form = e.target;
-    const name = form.name.value;
-    const image = form.image.value;
+    const name = form.elements.name.value;
+    const image = form.elements.image.value;
 
     if(!name || !image) {
       alert("Please enter a toy name and image URL");
