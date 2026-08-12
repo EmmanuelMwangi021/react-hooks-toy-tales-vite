@@ -1,9 +1,40 @@
 import React from "react";
 
-function ToyForm() {
+function ToyForm({onAddToy}) {
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    
+    const form = e.target;
+    const name = form.name.value;
+    const image = form.image.value;
+
+    if(!name || !image) {
+      alert("Please enter a toy name and image URL");
+      return;
+    }
+
+    const newToy= {
+      name: name,
+      image: image,
+      likes: 0,
+    };
+
+    fetch("http://localhost:3001/toys", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newToy),
+    })
+    .then((response) => response.json())
+    .then((data) => onAddToy(data));
+    e.target.reset();
+  }
+
   return (
     <div className="container">
-      <form className="add-toy-form">
+      <form className="add-toy-form" onSubmit={handleSubmit}>
         <h3>Create a toy!</h3>
         <input
           type="text"
