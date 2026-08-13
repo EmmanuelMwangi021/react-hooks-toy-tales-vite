@@ -44,7 +44,6 @@ function App() {
     .then((updatedToy) => {
       setToys((toys) => toys.map((toy) => toy.id === updatedToy.id ? updatedToy: toy));
     });
-      e.target.reset();
   }
 
   useEffect(() => {
